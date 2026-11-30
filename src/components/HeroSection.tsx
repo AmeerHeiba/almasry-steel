@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowLeft,
   ShieldCheck,
+  FileDown,
 } from "lucide-react";
 import type { SiteConfig } from "@/db/seed-data";
 import { UI_TEXT, AR_DEFAULTS, type Locale } from "@/lib/i18n";
@@ -26,6 +27,9 @@ export default function HeroSection({ config, locale }: HeroSectionProps) {
     : config.heroSubtitle;
 
   const titleLines = rawTitle.split("\n");
+  const profileUrl =
+    config.brochureUrl?.trim() ||
+    "/downloads/El-Massry-Steel-Company-Profile.pdf";
 
   const stats = [
     {
@@ -82,7 +86,7 @@ export default function HeroSection({ config, locale }: HeroSectionProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
             {/* Copy */}
             <div className="lg:col-span-7 text-start">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#5db4e8]/30 bg-[#0b3554]/80 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#9fd4f5] backdrop-blur-sm mb-6">
+              <div className="inline-flex items-center gap-2 rounded-lg sm:rounded-full border border-[#5db4e8]/30 bg-[#0b3554]/85 px-3 py-1.5 text-[11px] sm:text-xs font-semibold leading-snug text-[#9fd4f5] backdrop-blur-sm mb-6">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#5db4e8]" />
                 <span>{t.badge}</span>
               </div>
@@ -109,19 +113,29 @@ export default function HeroSection({ config, locale }: HeroSectionProps) {
                 {subtitle}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-sm bg-gradient-to-b from-[#3b8cc4] to-[#1b5d8b] px-7 py-3.5 text-sm font-bold tracking-wider text-white shadow-xl shadow-black/40 ring-1 ring-white/25 hover:from-[#499bd4] hover:to-[#226fa5] transition-all"
+                  className="inline-flex items-center gap-2 rounded-sm bg-gradient-to-b from-[#3b8cc4] to-[#1b5d8b] px-6 sm:px-7 py-3.5 text-sm font-bold tracking-wider text-white shadow-xl shadow-black/40 ring-1 ring-white/25 hover:from-[#499bd4] hover:to-[#226fa5] transition-all"
                 >
                   {t.ctaPrimary}
                   <ArrowIcon className="h-4 w-4" />
                 </a>
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 rounded-sm border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold tracking-wider text-white backdrop-blur-sm hover:bg-white/20 transition-all"
+                  className="inline-flex items-center gap-2 rounded-sm border border-white/30 bg-white/10 px-5 sm:px-6 py-3.5 text-sm font-semibold tracking-wider text-white backdrop-blur-sm hover:bg-white/20 transition-all"
                 >
                   {t.ctaSecondary}
+                </a>
+                <a
+                  href={profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                  className="inline-flex items-center gap-2 rounded-sm border border-[#5db4e8]/45 bg-[#082944]/80 px-5 py-3.5 text-xs sm:text-sm font-semibold text-[#cbe7fa] hover:bg-[#0e3f66] hover:text-white transition-all"
+                >
+                  <FileDown className="h-4 w-4 text-[#5db4e8]" />
+                  <span>{isAr ? "تحميل بروفايل الشركة (PDF)" : "Company Profile (PDF)"}</span>
                 </a>
               </div>
             </div>

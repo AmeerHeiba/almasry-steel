@@ -17,6 +17,7 @@ import {
   UI_TEXT,
   CATEGORY_AR,
   PROJECT_AR_MAP,
+  translateTrackTerm,
   type Locale,
 } from "@/lib/i18n";
 
@@ -73,6 +74,11 @@ export default function ProjectsSection({
         row.consultant,
         row.mainContractor,
         row.category,
+        translateTrackTerm(row.projectName, "ar"),
+        translateTrackTerm(row.scopeOfWork, "ar"),
+        translateTrackTerm(row.client, "ar"),
+        translateTrackTerm(row.consultant, "ar"),
+        translateTrackTerm(row.mainContractor, "ar"),
       ]
         .join(" ")
         .toLowerCase()
@@ -284,17 +290,21 @@ export default function ProjectsSection({
                         {i + 1}
                       </td>
                       <td className="px-4 py-3 font-bold text-[#0b304c]">
-                        {row.projectName}
+                        {translateTrackTerm(row.projectName, locale)}
                       </td>
                       <td className="px-4 py-3 text-slate-700">
-                        {row.scopeOfWork}
+                        {translateTrackTerm(row.scopeOfWork, locale)}
                       </td>
-                      <td className="px-4 py-3 text-slate-700">{row.client}</td>
+                      <td className="px-4 py-3 text-slate-700">
+                        {translateTrackTerm(row.client, locale)}
+                      </td>
                       <td className="px-4 py-3 text-slate-600">
-                        {row.consultant || "—"}
+                        {row.consultant
+                          ? translateTrackTerm(row.consultant, locale)
+                          : "—"}
                       </td>
                       <td className="px-4 py-3 font-medium text-[#1c6596]">
-                        {row.mainContractor}
+                        {translateTrackTerm(row.mainContractor, locale)}
                       </td>
                     </tr>
                   ))}

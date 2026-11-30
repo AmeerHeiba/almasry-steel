@@ -24,9 +24,10 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://almasry-steel.vercel.app"),
   title: "EL MASSRY STEEL | Steel Structures, PEB & Metal Fabrication — Egypt",
   description:
-    "El Massry Steel is a leading Egyptian steel structure and metal fabrication factory in Sadat City (24,000 m², 1,000 MT/month capacity). PEB Buildings, Hot Rolled Steel Structures, Fencing Systems, Steel Grating, Chequer Plate & Architectural Metal Works.",
+    "El Massry Steel (المصري ستيل) — Egyptian steel structure and metal fabrication factory in Sadat City (24,000 m², 1,000 MT/month capacity). PEB Buildings, Hot Rolled Steel Structures, Fencing Systems, Steel Grating, Chequer Plate & Architectural Metal Works.",
   keywords: [
     "El Massry Steel",
     "المصري ستيل",
@@ -38,6 +39,31 @@ export const metadata: Metadata = {
     "Steel Grating Egypt",
     "Metal Fabrication Egypt",
   ],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    alternateLocale: ["ar_EG"],
+    url: "https://almasry-steel.vercel.app",
+    siteName: "EL MASSRY STEEL",
+    title: "EL MASSRY STEEL — Engineered for Strength. Built to Last.",
+    description:
+      "24,000 m² Integrated Steel Fabrication Facility in Sadat City · 1,000 MT/Month Capacity · PEB Buildings, Steel Structures, Fencing & Metal Works.",
+    images: [
+      {
+        url: "/assets/brand/og-share.jpg",
+        width: 1200,
+        height: 630,
+        alt: "EL MASSRY STEEL — Steel Structures & Fabrication",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "EL MASSRY STEEL — Steel Structures & Fabrication (Egypt)",
+    description:
+      "24,000 m² Integrated Steel Factory in Sadat City · 1,000 MT/Month Capacity · AISC, ASTM, AWS D1.1, API 650/620, ECP.",
+    images: ["/assets/brand/og-share.jpg"],
+  },
 };
 
 export default function RootLayout({

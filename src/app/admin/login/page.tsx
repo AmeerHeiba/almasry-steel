@@ -7,7 +7,7 @@ import { Lock, Loader2, ArrowLeft } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@elmassrysteel.com");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -37,8 +37,9 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#061c2e] via-[#0b3353] to-[#072137] flex items-center justify-center p-4 blueprint-grid">
-      <div className="w-full max-w-md rounded-xl border border-white/15 bg-[#08243a]/95 p-8 shadow-2xl text-white">
+    <div className="min-h-screen w-full bg-[#061c2e] bg-gradient-to-br from-[#051726] via-[#0b3353] to-[#061b2d] flex items-center justify-center p-4 relative overflow-hidden">
+      <div className="absolute inset-0 blueprint-grid opacity-45" />
+      <div className="relative z-10 w-full max-w-md rounded-xl border border-white/15 bg-[#08243a]/95 p-8 shadow-2xl shadow-black/50 text-white backdrop-blur-sm">
         <div className="flex flex-col items-center text-center mb-8">
           <img
             src="/assets/brand/logo-en-light.png"
@@ -65,9 +66,11 @@ export default function AdminLoginPage() {
             <input
               type="email"
               required
+              autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-md bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#5db4e8]"
+              placeholder="admin@elmassrysteel.com"
+              className="w-full rounded-md bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#5db4e8]"
             />
           </div>
 
@@ -78,10 +81,11 @@ export default function AdminLoginPage() {
             <input
               type="password"
               required
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter admin password"
-              className="w-full rounded-md bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#5db4e8]"
+              className="w-full rounded-md bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#5db4e8]"
             />
           </div>
 

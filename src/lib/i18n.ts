@@ -764,3 +764,55 @@ export const PROJECT_TYPES_BI = [
   { value: "Handrails & Architectural Metal Works", en: "Handrails & Architectural Metal Works", ar: "الهاندريل والأعمال المعدنية المعمارية" },
   { value: "Custom Fabrication / Other", en: "Custom Fabrication / Other", ar: "تصنيع خاص / أخرى" },
 ];
+
+export const TRACK_TERM_AR: Record<string, string> = {
+  // Project names
+  "Solare – Ras El Hekma Residential": "مشروع سولاري السكني – رأس الحكمة",
+  "Arabian Cement Factory": "مصنع العربية للأسمنت",
+  "ND9 66/22 KV GIS Substation": "محطة محولات ND9 جهد 66/22 ك.ف",
+  "New Delta – ND2 220 KV & ND8 KV GIS Substation": "محطات محولات الدلتا الجديدة ND2 (220 ك.ف) و ND8",
+  "NDHPS7 220/66/11 KV GIS Substation": "محطة محولات NDHPS7 جهد 220/66/11 ك.ف",
+  "Lift Stations – Mostakbal Misr": "محطات الرفع – مشروع مستقبل مصر",
+  "Kemet for Plastic Industries – Factory": "مصنع كيميت للصناعات البلاستيكية",
+  "Al Takamol Food Industries – Factory": "مصنع التكامل للصناعات الغذائية",
+  "Al Khaleel Factory": "مصنع الخليل",
+  "Al Nokhba NUVAC Factory": "مصنع النخبة NUVAC",
+  "Mostakbal Misr (18 Gates)": "بوابات مستقبل مصر (18 بوابة)",
+  "The ARK Development Stores": "مخازن مشروع The ARK Development",
+  // Scopes
+  "Sheet Metal Fence": "أسوار صاج معرج (Sheet Metal Fence)",
+  "Chain Link Fence": "أسوار سلك بقلاوة (Chain Link Fence)",
+  "Steel Truck Shed & Car Shed": "مظلات شاحنات ومظلات سيارات معدنية",
+  "Steel Truck Shed, Car Shed & Winches": "مظلات شاحنات وسيارات وأوناش معدنية",
+  "Steel Structure": "هياكل معدنية (Steel Structure)",
+  "Handrails & Metal Works": "هاندريل وأعمال معدنية معمارية",
+  // Entities
+  "MISR ITALIA": "مصر إيطاليا العقارية",
+  "ECB": "المكتب الاستشاري الهندسي ECB",
+  "El Massry Steel": "المصري ستيل",
+  "Arabian Cement Co.": "شركة العربية للأسمنت",
+  "XD EGEMAC": "إكس دي إيجيماك (XD EGEMAC)",
+  "MOHARRAM BAKHOUM": "محرم باخوم (ACE)",
+  "ARCON GROUP CO.": "مجموعة أركون (ARCON Group)",
+  "MADKOUR for Projects": "مدكور للمشروعات",
+  "EETC": "الشركة المصرية لنقل الكهرباء (EETC)",
+  "EL Sewedy T&D": "السويدي لنقل وتوزيع الطاقة",
+  "EPS": "المكتب الاستشاري EPS",
+  "SIAC CO.": "سياك للإنشاءات (SIAC)",
+  "As Built": "آز بيلت للاستشارات الهندسية",
+  "ZAIN for Contracting Co.": "زين للمقاولات",
+  "Al Arabia Contracting Co.": "العربية للمقاولات",
+  "Kemet for Plastic Industries": "كيميت للصناعات البلاستيكية",
+  "MAP": "ماب للاستشارات (MAP)",
+  "Al Takamol Food Industries": "التكامل للصناعات الغذائية",
+  "Zedac Co.": "شركة زيداك (Zedac)",
+  "HILL International": "هيل إنترناشونال (HILL)",
+  "MEET Consulting": "ميت للاستشارات الهندسية",
+  "The ARK Development": "ذا آرك للتطوير العقاري",
+};
+
+export function translateTrackTerm(text: string, locale: Locale): string {
+  if (locale !== "ar" || !text) return text;
+  return TRACK_TERM_AR[text.trim()] || text;
+}
+

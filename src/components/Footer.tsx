@@ -113,6 +113,22 @@ export default function Footer({ config, locale }: FooterProps) {
             <p className="pt-2 text-[11px] text-[#7cc6f5] font-semibold">
               {t.standards} {config.complianceStandards}
             </p>
+            <div className="pt-2">
+              <a
+                href={
+                  config.brochureUrl?.trim() ||
+                  "/downloads/El-Massry-Steel-Company-Profile.pdf"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                className="inline-flex items-center gap-1.5 rounded-sm border border-[#5db4e8]/40 bg-[#0b304c] px-3 py-1.5 text-xs font-bold text-[#cbe7fa] hover:bg-[#16527c] hover:text-white transition-colors"
+              >
+                {isAr
+                  ? "تحميل بروفايل الشركة (PDF)"
+                  : "Download Company Profile (PDF)"}
+              </a>
+            </div>
           </div>
         </div>
 

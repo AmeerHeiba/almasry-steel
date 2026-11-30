@@ -43,7 +43,7 @@ export default function ClientsAndCertsSection({
                 src={client.logoUrl}
                 alt={client.name}
                 title={`${client.name} — ${client.role}`}
-                className="max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                className="max-h-16 max-w-full rounded object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </div>
           ))}

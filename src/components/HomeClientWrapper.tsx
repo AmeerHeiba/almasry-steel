@@ -10,6 +10,7 @@ import ProjectsSection from "@/components/ProjectsSection";
 import ClientsAndCertsSection from "@/components/ClientsAndCertsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import type { SiteConfig } from "@/db/seed-data";
 import type { Locale } from "@/lib/i18n";
 import type {
@@ -45,6 +46,10 @@ export default function HomeClientWrapper(props: HomeClientWrapperProps) {
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+    document.title =
+      locale === "ar"
+        ? "المصري ستيل للإنشاءات المعدنية | هياكل معدنية ومباني PEB — مصر"
+        : "EL MASSRY STEEL | Steel Structures, PEB & Metal Fabrication — Egypt";
     window.localStorage.setItem("elmassry_locale", locale);
   }, [locale]);
 
@@ -101,6 +106,7 @@ export default function HomeClientWrapper(props: HomeClientWrapperProps) {
         />
       </main>
       <Footer config={props.config} locale={locale} />
+      <FloatingWhatsApp whatsapp={props.config.whatsapp} locale={locale} />
     </div>
   );
 }
