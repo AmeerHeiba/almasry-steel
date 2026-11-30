@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --steel-navy-950: #061c2e;
+  --steel-navy-900: #0b304c;
+  --steel-navy-800: #114369;
+  --steel-blue-600: #1c6596;
+  --steel-blue-500: #2b82ba;
+  --steel-red: #c41e3a;
+  --steel-surface: #f4f7fa;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-jakarta), var(--font-cairo), system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: #0f2537;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-montserrat), var(--font-cairo), system-ui, sans-serif;
+}
+
+[dir="rtl"] body,
+[dir="rtl"] .font-display {
+  font-family: var(--font-cairo), var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* Subtle engineering blueprint grid overlay */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 48, 76, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 48, 76, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Custom diamond badge shape matching the approved mockup */
+.diamond-badge {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.diamond-frame {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b304c;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b82ba;
+  border-radius: 4px;
+}
