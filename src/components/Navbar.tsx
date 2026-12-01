@@ -49,7 +49,7 @@ export default function Navbar({
         {/* Brand Logo */}
         <Link href="#home" className="flex items-center gap-3 group">
           <img
-            src="/assets/brand/logo-mark.png"
+            src="/assets/brand/logo-mark.webp"
             alt={isAr ? "المصري ستيل" : "El Massry Steel Mark"}
             width={76}
             height={40}

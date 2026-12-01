@@ -43,21 +43,27 @@ export default function Footer({ config, locale }: FooterProps) {
             <h4 className="font-display text-xs font-bold text-white mb-3">
               {t.navHeading}
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-1 text-xs">
               <li>
-                <a href="#home" className="hover:text-white transition-colors">
+                <a
+                  href="#home"
+                  className="inline-block py-1.5 hover:text-white transition-colors"
+                >
                   {nav.home}
                 </a>
               </li>
               <li>
-                <a href="#about" className="hover:text-white transition-colors">
+                <a
+                  href="#about"
+                  className="inline-block py-1.5 hover:text-white transition-colors"
+                >
                   {nav.about}
                 </a>
               </li>
               <li>
                 <a
                   href="#capabilities"
-                  className="hover:text-white transition-colors"
+                  className="inline-block py-1.5 hover:text-white transition-colors"
                 >
                   {nav.capabilities}
                 </a>
@@ -65,7 +71,7 @@ export default function Footer({ config, locale }: FooterProps) {
               <li>
                 <a
                   href="#products"
-                  className="hover:text-white transition-colors"
+                  className="inline-block py-1.5 hover:text-white transition-colors"
                 >
                   {nav.products}
                 </a>
@@ -73,7 +79,7 @@ export default function Footer({ config, locale }: FooterProps) {
               <li>
                 <a
                   href="#projects"
-                  className="hover:text-white transition-colors"
+                  className="inline-block py-1.5 hover:text-white transition-colors"
                 >
                   {nav.projects}
                 </a>
@@ -81,7 +87,7 @@ export default function Footer({ config, locale }: FooterProps) {
               <li>
                 <a
                   href="#contact"
-                  className="hover:text-white transition-colors"
+                  className="inline-block py-1.5 hover:text-white transition-colors"
                 >
                   {nav.contact}
                 </a>
