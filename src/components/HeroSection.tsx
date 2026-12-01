@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import type { SiteConfig } from "@/db/seed-data";
 import { UI_TEXT, AR_DEFAULTS, type Locale } from "@/lib/i18n";
+import WeldingDiamondEffect from "@/components/WeldingDiamondEffect";
 
 interface HeroSectionProps {
   config: SiteConfig;
@@ -145,10 +146,10 @@ export default function HeroSection({ config, locale }: HeroSectionProps) {
               </div>
             </div>
 
-            {/* Craftsman Diamond Accent */}
+            {/* Craftsman Diamond Accent with Live Welding Arc & Sparks */}
             <div className="hidden lg:flex lg:col-span-5 justify-end">
               <div className="relative h-[360px] w-[360px]">
-                <div className="absolute inset-0 rotate-45 rounded-2xl border-2 border-[#5db4e8]/40 bg-[#082944]/40 shadow-2xl" />
+                <div className="absolute inset-0 rotate-45 rounded-2xl border-2 border-[#5db4e8]/45 bg-[#082944]/40 shadow-2xl" />
                 <div className="absolute inset-2 rotate-45 rounded-xl border border-[#c41e3a]/60" />
                 <div className="absolute inset-4 overflow-hidden rotate-45 rounded-xl shadow-2xl ring-2 ring-white/20 bg-[#051828]">
                   <img
@@ -166,6 +167,7 @@ export default function HeroSection({ config, locale }: HeroSectionProps) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#061c2e]/50 via-transparent to-transparent" />
                 </div>
+                <WeldingDiamondEffect />
               </div>
             </div>
           </div>
