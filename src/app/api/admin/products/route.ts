@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/auth";
 import { db } from "@/db";
 import { products } from "@/db/schema";
@@ -55,6 +56,7 @@ export async function POST(req: Request) {
       })
       .returning();
 
+    revalidatePath("/");
     return NextResponse.json({ item: created }, { status: 201 });
   } catch (err) {
     console.error("POST /api/admin/products error:", err);
@@ -91,6 +93,7 @@ export async function PUT(req: Request) {
       .where(eq(products.id, id))
       .returning();
 
+    revalidatePath("/");
     return NextResponse.json({ item: updated });
   } catch (err) {
     console.error("PUT /api/admin/products error:", err);
@@ -105,5 +108,6 @@ export async function DELETE(req: Request) {
   const id = Number(searchParams.get("id"));
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
   await db.delete(products).where(eq(products.id, id));
+  revalidatePath("/");
   return NextResponse.json({ success: true });
 }

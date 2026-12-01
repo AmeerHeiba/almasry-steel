@@ -54,6 +54,12 @@ body {
   clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
 
+/* Render below-the-fold sections lazily to drastically reduce initial style & layout work */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 780px;
+}
+
 /* Clean scrollbars */
 ::-webkit-scrollbar {
   width: 8px;

@@ -79,7 +79,7 @@ export default function ProductsSection({
   const activeCopy = activeProduct ? getProductCopy(activeProduct) : null;
 
   return (
-    <section id="products" className="bg-white py-20 lg:py-24">
+    <section id="products" className="cv-auto bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -131,6 +131,10 @@ export default function ProductsSection({
                   <img
                     src={product.imageUrl}
                     alt={copy.name}
+                    width={600}
+                    height={400}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#07243b]/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />

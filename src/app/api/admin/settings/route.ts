@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/auth";
 import { db, ensureSchema } from "@/db";
 import { siteSettings } from "@/db/schema";
@@ -37,6 +38,7 @@ export async function PUT(req: Request) {
         set: { value: JSON.stringify(updated), updatedAt: now },
       });
 
+    revalidatePath("/");
     return NextResponse.json({ success: true, config: updated });
   } catch (err) {
     console.error("PUT /api/admin/settings error:", err);

@@ -51,6 +51,9 @@ export default function Navbar({
           <img
             src="/assets/brand/logo-mark.png"
             alt={isAr ? "المصري ستيل" : "El Massry Steel Mark"}
+            width={76}
+            height={40}
+            fetchPriority="high"
             className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
           <div className="leading-tight">

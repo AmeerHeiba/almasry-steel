@@ -70,6 +70,11 @@ export default function HeroSection({ config, locale }: HeroSectionProps) {
         <img
           src={config.heroBgImage}
           alt={isAr ? "هياكل المصري ستيل المعدنية" : "El Massry Steel Structure"}
+          width={720}
+          height={443}
+          fetchPriority="high"
+          loading="eager"
+          decoding="sync"
           className="absolute inset-0 h-full w-full object-cover object-center opacity-45"
         />
         <div
@@ -153,6 +158,10 @@ export default function HeroSection({ config, locale }: HeroSectionProps) {
                         ? "أعمال لحام وتصنيع الهياكل المعدنية"
                         : "Precision Steel Welding Fabrication"
                     }
+                    width={360}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
                     className="-rotate-45 scale-[1.42] h-full w-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#061c2e]/50 via-transparent to-transparent" />

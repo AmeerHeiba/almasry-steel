@@ -76,6 +76,14 @@ export default function RootLayout({
       lang="en"
       className={`${montserrat.variable} ${jakarta.variable} ${cairo.variable}`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/hero/hero-steel-bg.webp"
+          fetchPriority="high"
+        />
+      </head>
       <body className="antialiased selection:bg-[#1c6596] selection:text-white">
         {children}
       </body>

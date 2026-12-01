@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/auth";
 import { db } from "@/db";
 import { trackRecord } from "@/db/schema";
@@ -32,6 +33,7 @@ export async function POST(req: Request) {
       displayOrder: Number(body.displayOrder || 0),
     })
     .returning();
+  revalidatePath("/");
   return NextResponse.json({ item: created }, { status: 201 });
 }
 
@@ -54,6 +56,7 @@ export async function PUT(req: Request) {
     })
     .where(eq(trackRecord.id, id))
     .returning();
+  revalidatePath("/");
   return NextResponse.json({ item: updated });
 }
 
@@ -64,5 +67,6 @@ export async function DELETE(req: Request) {
   const id = Number(searchParams.get("id"));
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
   await db.delete(trackRecord).where(eq(trackRecord.id, id));
+  revalidatePath("/");
   return NextResponse.json({ success: true });
 }

@@ -17,7 +17,7 @@ export default function ClientsAndCertsSection({
   const t = UI_TEXT[locale].clients;
 
   return (
-    <section className="bg-white py-20 lg:py-24 border-t border-slate-200">
+    <section className="cv-auto bg-white py-20 lg:py-24 border-t border-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 mb-2">
@@ -43,7 +43,11 @@ export default function ClientsAndCertsSection({
                 src={client.logoUrl}
                 alt={client.name}
                 title={`${client.name} — ${client.role}`}
-                className="max-h-16 max-w-full rounded object-contain transition-transform duration-300 group-hover:scale-105"
+                width={160}
+                height={64}
+                loading="lazy"
+                decoding="async"
+                className="max-h-16 w-auto max-w-full rounded object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </div>
           ))}
@@ -73,7 +77,7 @@ export default function ClientsAndCertsSection({
                           {t.verifiedBadge}
                         </span>
                         {(ar?.meta || cert.meta) && (
-                          <span className="text-[11px] font-semibold text-slate-400">
+                          <span className="text-[11px] font-semibold text-slate-600">
                             {ar?.meta || cert.meta}
                           </span>
                         )}

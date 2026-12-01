@@ -28,9 +28,13 @@ export default function Footer({ config, locale }: FooterProps) {
                   : "/assets/brand/logo-en-light.png"
               }
               alt={isAr ? "المصري ستيل" : "El Massry Steel"}
+              width={180}
+              height={64}
+              loading="lazy"
+              decoding="async"
               className="h-16 w-auto object-contain"
             />
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
+            <p className="text-xs text-slate-300 leading-relaxed max-w-sm">
               {t.desc}
             </p>
           </div>
@@ -89,9 +93,9 @@ export default function Footer({ config, locale }: FooterProps) {
             <h4 className="font-display text-xs font-bold text-white mb-3">
               {t.factoryHeading}
             </h4>
-            <p className="text-slate-400">{addressText}</p>
+            <p className="text-slate-300">{addressText}</p>
             <p>
-              <span className="text-slate-500">{t.phone} </span>
+              <span className="text-slate-300">{t.phone} </span>
               <a
                 href={`tel:${config.phone}`}
                 dir="ltr"
@@ -101,7 +105,7 @@ export default function Footer({ config, locale }: FooterProps) {
               </a>
             </p>
             <p>
-              <span className="text-slate-500">{t.email} </span>
+              <span className="text-slate-300">{t.email} </span>
               <a
                 href={`mailto:${config.email}`}
                 dir="ltr"
@@ -132,14 +136,14 @@ export default function Footer({ config, locale }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
           <div>
             © {new Date().getFullYear()}{" "}
             {isAr ? config.companyNameAr : config.companyName}. {t.rights}
           </div>
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
           >
             <Lock className="h-3.5 w-3.5" />
             {t.adminLink}

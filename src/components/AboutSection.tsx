@@ -52,7 +52,7 @@ export default function AboutSection({ config, locale }: AboutSectionProps) {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-gradient-to-br from-[#082842] via-[#0c3657] to-[#072137] py-20 lg:py-24 text-white"
+      className="cv-auto relative overflow-hidden bg-gradient-to-br from-[#082842] via-[#0c3657] to-[#072137] py-20 lg:py-24 text-white"
     >
       <div className="absolute inset-0 blueprint-grid opacity-40" />
 
@@ -130,6 +130,10 @@ export default function AboutSection({ config, locale }: AboutSectionProps) {
                       ? "لحام معتمد بشركة المصري ستيل"
                       : "El Massry Steel Certified Welding"
                   }
+                  width={310}
+                  height={310}
+                  loading="lazy"
+                  decoding="async"
                   className="-rotate-45 scale-[1.42] h-full w-full object-cover"
                 />
               </div>

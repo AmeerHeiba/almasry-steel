@@ -24,7 +24,7 @@ export default function FloatingWhatsApp({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={isAr ? "تواصل عبر واتساب" : "Chat on WhatsApp"}
-      className="fixed bottom-5 end-5 z-40 group inline-flex items-center gap-2.5 rounded-full bg-[#1f8a52] px-4 py-3 text-white shadow-2xl shadow-black/40 ring-2 ring-white/80 hover:bg-[#197444] hover:scale-105 transition-all"
+      className="fixed bottom-5 end-5 z-40 group inline-flex items-center gap-2.5 rounded-full bg-[#156d3e] px-4 py-3 text-white shadow-2xl shadow-black/40 ring-2 ring-white/80 hover:bg-[#115a33] hover:scale-105 transition-all"
     >
       <span className="relative flex h-5 w-5 items-center justify-center">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-50" />

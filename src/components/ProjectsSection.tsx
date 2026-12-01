@@ -111,7 +111,7 @@ export default function ProjectsSection({
   return (
     <section
       id="projects"
-      className="bg-[#f4f7fa] py-20 lg:py-24 border-t border-slate-200/80"
+      className="cv-auto bg-[#f4f7fa] py-20 lg:py-24 border-t border-slate-200/80"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -195,6 +195,10 @@ export default function ProjectsSection({
                       <img
                         src={project.coverImage}
                         alt={copy.title}
+                        width={600}
+                        height={400}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#061c2e]/80 via-transparent to-transparent" />
