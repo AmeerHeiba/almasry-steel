@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Montserrat, Plus_Jakarta_Sans, Cairo } from "next/font/google";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
+
+const SITE_URL = getSiteUrl();
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -24,7 +27,10 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://almasry-steel.vercel.app"),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
   title: "EL MASSRY STEEL | Steel Structures, PEB & Metal Fabrication — Egypt",
   description:
     "El Massry Steel (المصري ستيل) — Egyptian steel structure and metal fabrication factory in Sadat City (24,000 m², 1,000 MT/month capacity). PEB Buildings, Hot Rolled Steel Structures, Fencing Systems, Steel Grating, Chequer Plate & Architectural Metal Works.",
@@ -43,7 +49,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     alternateLocale: ["ar_EG"],
-    url: "https://almasry-steel.vercel.app",
+    url: SITE_URL,
     siteName: "EL MASSRY STEEL",
     title: "EL MASSRY STEEL — Engineered for Strength. Built to Last.",
     description:

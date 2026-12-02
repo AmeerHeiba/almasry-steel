@@ -40,6 +40,7 @@ export default function ContactSection({
   const [company, setCompany] = useState("");
   const [projectType, setProjectType] = useState(PROJECT_TYPES_BI[0].value);
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // Honeypot anti-spam field
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -75,6 +76,7 @@ export default function ContactSection({
           company,
           projectType,
           message,
+          website,
         }),
       });
       const data = await res.json();
@@ -278,6 +280,20 @@ export default function ContactSection({
                       {error}
                     </div>
                   )}
+
+                  {/* Hidden Honeypot anti-spam trap */}
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="rfq-website">Website</label>
+                    <input
+                      id="rfq-website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                    />
+                  </div>
 
                   <div>
                     <label htmlFor="rfq-name" className="sr-only">

@@ -8,6 +8,11 @@ import {
 } from "@/lib/auth";
 import { db, ensureSchema } from "@/db";
 import { siteSettings } from "@/db/schema";
+import {
+  checkRateLimit,
+  getClientIp,
+  resetRateLimit,
+} from "@/lib/rate-limit";
 
 export async function GET() {
   const session = await getAdminSession();
@@ -19,6 +24,20 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    const ip = getClientIp(req);
+    const rl = checkRateLimit("admin-login", ip, 5, 15 * 60 * 1000);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error: `Too many failed login attempts. Try again in ${Math.ceil(rl.retryAfterSec / 60)} minute(s).`,
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rl.retryAfterSec) },
+        }
+      );
+    }
+
     const { email, password } = await req.json();
     if (!email || !password) {
       return NextResponse.json(
@@ -35,6 +54,7 @@ export async function POST(req: Request) {
       );
     }
 
+    resetRateLimit("admin-login", ip);
     await setAdminSessionCookie(email.trim().toLowerCase());
     return NextResponse.json({ success: true });
   } catch (err) {

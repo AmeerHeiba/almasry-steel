@@ -1,17 +1,42 @@
 import { NextResponse } from "next/server";
 import { db, ensureSchema } from "@/db";
 import { inquiries } from "@/db/schema";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
   try {
-    await ensureSchema();
+    const ip = getClientIp(req);
     const body = await req.json();
-    const name = String(body.name || "").trim();
-    const email = String(body.email || "").trim();
-    const phone = String(body.phone || "").trim();
-    const company = String(body.company || "").trim();
-    const projectType = String(body.projectType || "Steel Structures").trim();
-    const message = String(body.message || "").trim();
+
+    // Silent Honeypot trap: real humans never fill this hidden field; bots get a fake 201 without touching DB
+    if (String(body.website || "").trim().length > 0) {
+      return NextResponse.json({ success: true, id: 0 }, { status: 201 });
+    }
+
+    // Rate limit: max 5 RFQ submissions per IP per 15 minutes
+    const rl = checkRateLimit("rfq", ip, 5, 15 * 60 * 1000);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error: `Too many requests. Please wait ${Math.ceil(rl.retryAfterSec / 60)} minute(s) or call us directly.`,
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rl.retryAfterSec) },
+        }
+      );
+    }
+
+    const name = String(body.name || "").trim().slice(0, 120);
+    const email = String(body.email || "").trim().slice(0, 160);
+    const phone = String(body.phone || "").trim().slice(0, 40);
+    const company = String(body.company || "").trim().slice(0, 160);
+    const projectType = String(body.projectType || "Steel Structures")
+      .trim()
+      .slice(0, 120);
+    const message = String(body.message || "").trim().slice(0, 3000);
 
     if (!name || !email || !phone || !message) {
       return NextResponse.json(
@@ -19,6 +44,15 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+
+    if (!EMAIL_RE.test(email)) {
+      return NextResponse.json(
+        { error: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+
+    await ensureSchema();
 
     const [created] = await db
       .insert(inquiries)
