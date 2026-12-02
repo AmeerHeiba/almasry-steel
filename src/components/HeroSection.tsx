@@ -91,10 +91,10 @@ export default function HeroSection({ config, locale }: HeroSectionProps) {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
             {/* Copy */}
-            <div className="lg:col-span-7 text-start">
-              <div className="inline-flex items-center gap-2 rounded-lg sm:rounded-full border border-[#5db4e8]/30 bg-[#0b3554]/85 px-3 py-1.5 text-[11px] sm:text-xs font-semibold leading-snug text-[#9fd4f5] backdrop-blur-sm mb-6">
+            <div className="lg:col-span-7 text-start min-w-0">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-lg sm:rounded-full border border-[#5db4e8]/30 bg-[#0b3554]/85 px-3 py-1.5 text-[11px] sm:text-xs font-semibold leading-snug text-[#9fd4f5] backdrop-blur-sm mb-6">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#5db4e8]" />
-                <span>{t.badge}</span>
+                <span className="min-w-0 break-words">{t.badge}</span>
               </div>
 
               <h1

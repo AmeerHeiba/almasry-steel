@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { createPortal } from "react-dom";
 import {
   MapPin,
   Building2,
@@ -107,6 +108,20 @@ export default function ProjectsSection({
     ? parseGallery(activeProject.galleryJson, activeProject.coverImage)
     : [];
   const activeCopy = activeProject ? getProjCopy(activeProject) : null;
+
+  useEffect(() => {
+    if (!activeProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveProject(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeProject]);
 
   return (
     <section
@@ -329,38 +344,42 @@ export default function ProjectsSection({
         )}
       </div>
 
-      {/* Project Lightbox Modal */}
-      {activeProject && activeCopy && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm overflow-y-auto"
-          onClick={() => setActiveProject(null)}
-        >
+      {/* Project Lightbox Modal — Portaled to document.body so content-visibility:auto never traps position:fixed */}
+      {activeProject &&
+        activeCopy &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="relative my-8 w-full max-w-4xl overflow-hidden rounded-xl bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            dir={isAr ? "rtl" : "ltr"}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-sm"
+            onClick={() => setActiveProject(null)}
           >
-            <div className="flex items-center justify-between bg-[#0b304c] px-6 py-4 text-white">
-              <div>
-                <div className="text-[11px] font-bold text-[#7cc6f5]">
-                  {activeCopy.projectType || activeCopy.categoryLabel}
+            <div
+              className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex shrink-0 items-center justify-between bg-[#0b304c] px-4 sm:px-6 py-4 text-white">
+                <div className="min-w-0 pe-3">
+                  <div className="text-[11px] font-bold text-[#7cc6f5]">
+                    {activeCopy.projectType || activeCopy.categoryLabel}
+                  </div>
+                  <h3 className="font-display text-base sm:text-xl font-extrabold truncate">
+                    {activeCopy.title}
+                  </h3>
                 </div>
-                <h3 className="font-display text-lg sm:text-xl font-extrabold">
-                  {activeCopy.title}
-                </h3>
+                <button
+                  type="button"
+                  aria-label="Close"
+                  onClick={() => setActiveProject(null)}
+                  className="shrink-0 rounded-md p-2 text-slate-200 hover:bg-white/10"
+                >
+                  <X className="h-5 w-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                aria-label="Close"
-                onClick={() => setActiveProject(null)}
-                className="rounded-md p-2 text-slate-200 hover:bg-white/10"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
 
-            <div className="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+              <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
               <div
                 dir="ltr"
                 className="relative overflow-hidden rounded-lg bg-slate-900 h-72 sm:h-96 flex items-center justify-center"
@@ -468,8 +487,9 @@ export default function ProjectsSection({
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 }

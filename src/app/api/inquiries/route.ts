@@ -8,7 +8,15 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function POST(req: Request) {
   try {
     const ip = getClientIp(req);
-    const body = await req.json();
+    let body: Record<string, unknown>;
+    try {
+      body = (await req.json()) as Record<string, unknown>;
+    } catch {
+      return NextResponse.json(
+        { error: "Invalid request payload." },
+        { status: 400 }
+      );
+    }
 
     // Silent Honeypot trap: real humans never fill this hidden field; bots get a fake 201 without touching DB
     if (String(body.website || "").trim().length > 0) {

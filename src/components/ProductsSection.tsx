@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { createPortal } from "react-dom";
 import {
   X,
   CheckCircle2,
@@ -77,6 +78,20 @@ export default function ProductsSection({
   };
 
   const activeCopy = activeProduct ? getProductCopy(activeProduct) : null;
+
+  useEffect(() => {
+    if (!activeProduct) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveProduct(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeProduct]);
 
   return (
     <section id="products" className="cv-auto bg-white py-20 lg:py-24">
@@ -168,38 +183,42 @@ export default function ProductsSection({
         </div>
       </div>
 
-      {/* Product Specification Modal */}
-      {activeProduct && activeCopy && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm overflow-y-auto"
-          onClick={() => setActiveProduct(null)}
-        >
+      {/* Product Specification Modal — Portaled to document.body so content-visibility:auto never traps position:fixed */}
+      {activeProduct &&
+        activeCopy &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="relative my-8 w-full max-w-4xl overflow-hidden rounded-xl bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            dir={isAr ? "rtl" : "ltr"}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-sm"
+            onClick={() => setActiveProduct(null)}
           >
-            <div className="flex items-center justify-between bg-[#0b304c] px-6 py-4 text-white">
-              <div>
-                <div className="text-[11px] font-bold text-[#7cc6f5]">
-                  {activeCopy.categoryLabel}
+            <div
+              className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex shrink-0 items-center justify-between bg-[#0b304c] px-4 sm:px-6 py-4 text-white">
+                <div className="min-w-0 pe-3">
+                  <div className="text-[11px] font-bold text-[#7cc6f5]">
+                    {activeCopy.categoryLabel}
+                  </div>
+                  <h3 className="font-display text-lg sm:text-2xl font-extrabold truncate">
+                    {activeCopy.name}
+                  </h3>
                 </div>
-                <h3 className="font-display text-xl sm:text-2xl font-extrabold">
-                  {activeCopy.name}
-                </h3>
+                <button
+                  type="button"
+                  aria-label="Close"
+                  onClick={() => setActiveProduct(null)}
+                  className="shrink-0 rounded-md p-2 text-slate-200 hover:bg-white/10 hover:text-white"
+                >
+                  <X className="h-5 w-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                aria-label="Close"
-                onClick={() => setActiveProduct(null)}
-                className="rounded-md p-2 text-slate-200 hover:bg-white/10 hover:text-white"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
 
-            <div className="max-h-[78vh] overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                 <div className="md:col-span-6 space-y-3">
                   <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100 h-60">
@@ -320,7 +339,7 @@ export default function ProductsSection({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-6 py-4 border-t border-slate-200">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 bg-slate-50 px-4 sm:px-6 py-4 border-t border-slate-200">
               <span className="text-xs text-slate-600">
                 {t.modalFooterHint}
               </span>
@@ -338,8 +357,9 @@ export default function ProductsSection({
               </button>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 }
