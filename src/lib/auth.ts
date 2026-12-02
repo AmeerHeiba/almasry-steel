@@ -16,11 +16,35 @@ function signPayload(payload: string): string {
   return hmac.digest("hex");
 }
 
+function safeStringEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, "utf8");
+  const bufB = Buffer.from(b, "utf8");
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
 export function hashPassword(password: string): string {
-  return crypto
+  const salt = crypto.randomBytes(16).toString("hex");
+  const derived = crypto.scryptSync(password, salt, 64).toString("hex");
+  return `scrypt$${salt}$${derived}`;
+}
+
+function verifyPasswordHash(password: string, stored: string): boolean {
+  if (stored.startsWith("scrypt$")) {
+    const parts = stored.split("$");
+    if (parts.length !== 3) return false;
+    const [, salt, keyHex] = parts;
+    const derived = crypto.scryptSync(password, salt, 64);
+    const expected = Buffer.from(keyHex, "hex");
+    if (derived.length !== expected.length) return false;
+    return crypto.timingSafeEqual(derived, expected);
+  }
+  // Backward compatibility for legacy SHA-256 hashes already in DB
+  const legacyHash = crypto
     .createHash("sha256")
     .update(`${password}::elmassry-salt-v1`)
     .digest("hex");
+  return safeStringEqual(legacyHash, stored);
 }
 
 export async function verifyAdminCredentials(
@@ -28,7 +52,7 @@ export async function verifyAdminCredentials(
   password: string
 ): Promise<boolean> {
   const expectedEmail = (process.env.ADMIN_EMAIL || DEFAULT_EMAIL).toLowerCase();
-  if (email.trim().toLowerCase() !== expectedEmail) {
+  if (!safeStringEqual(email.trim().toLowerCase(), expectedEmail)) {
     return false;
   }
 
@@ -41,10 +65,10 @@ export async function verifyAdminCredentials(
     .limit(1);
 
   if (dbHashRow.length > 0 && dbHashRow[0].value) {
-    return hashPassword(password) === dbHashRow[0].value;
+    return verifyPasswordHash(password, dbHashRow[0].value);
   }
 
-  return password === (process.env.ADMIN_PASSWORD || DEFAULT_PASSWORD);
+  return safeStringEqual(password, process.env.ADMIN_PASSWORD || DEFAULT_PASSWORD);
 }
 
 export function createSessionToken(email: string): string {
@@ -82,7 +106,7 @@ export async function setAdminSessionCookie(email: string) {
   const cookieStore = await cookies();
   cookieStore.set(COOKIE_NAME, token, {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 60 * 60 * 24 * 7,
@@ -93,7 +117,7 @@ export async function clearAdminSessionCookie() {
   const cookieStore = await cookies();
   cookieStore.set(COOKIE_NAME, "", {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 0,

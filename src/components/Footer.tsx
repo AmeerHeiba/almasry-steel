@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { Lock } from "lucide-react";
 import type { SiteConfig } from "@/db/seed-data";
 import { UI_TEXT, AR_DEFAULTS, type Locale } from "@/lib/i18n";
 
@@ -142,18 +140,11 @@ export default function Footer({ config, locale }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-slate-300 text-center">
           <div>
             © {new Date().getFullYear()}{" "}
             {isAr ? config.companyNameAr : config.companyName}. {t.rights}
           </div>
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
-          >
-            <Lock className="h-3.5 w-3.5" />
-            {t.adminLink}
-          </Link>
         </div>
       </div>
     </footer>

@@ -38,7 +38,17 @@ export async function POST(req: Request) {
       );
     }
 
-    const { email, password } = await req.json();
+    let body: { email?: unknown; password?: unknown };
+    try {
+      body = (await req.json()) as { email?: unknown; password?: unknown };
+    } catch {
+      return NextResponse.json(
+        { error: "Invalid request payload." },
+        { status: 400 }
+      );
+    }
+    const email = String(body.email || "");
+    const password = String(body.password || "");
     if (!email || !password) {
       return NextResponse.json(
         { error: "Email and password are required." },
@@ -69,10 +79,23 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    const { currentPassword, newPassword } = await req.json();
-    if (!currentPassword || !newPassword || newPassword.length < 6) {
+    let body: { currentPassword?: unknown; newPassword?: unknown };
+    try {
+      body = (await req.json()) as {
+        currentPassword?: unknown;
+        newPassword?: unknown;
+      };
+    } catch {
       return NextResponse.json(
-        { error: "New password must be at least 6 characters." },
+        { error: "Invalid request payload." },
+        { status: 400 }
+      );
+    }
+    const currentPassword = String(body.currentPassword || "");
+    const newPassword = String(body.newPassword || "");
+    if (!currentPassword || !newPassword || newPassword.length < 8) {
+      return NextResponse.json(
+        { error: "New password must be at least 8 characters." },
         { status: 400 }
       );
     }
@@ -97,6 +120,7 @@ export async function PATCH(req: Request) {
         set: { value: hashed, updatedAt: new Date().toISOString() },
       });
 
+    await setAdminSessionCookie(session.email);
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("PATCH /api/admin/auth error:", err);

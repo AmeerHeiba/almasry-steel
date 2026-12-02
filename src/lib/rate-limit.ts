@@ -15,12 +15,21 @@ function getStore(): Map<string, Bucket> {
 }
 
 export function getClientIp(req: Request): string {
+  // Prefer platform-set edge headers that clients cannot spoof
+  const platformIp =
+    req.headers.get("x-vercel-forwarded-for") ||
+    req.headers.get("cf-connecting-ip") ||
+    req.headers.get("x-real-ip");
+  if (platformIp) {
+    const first = platformIp.split(",")[0]?.trim();
+    if (first) return first;
+  }
   const forwarded = req.headers.get("x-forwarded-for");
   if (forwarded) {
     const first = forwarded.split(",")[0]?.trim();
     if (first) return first;
   }
-  return req.headers.get("x-real-ip")?.trim() || "unknown";
+  return "unknown";
 }
 
 export function checkRateLimit(

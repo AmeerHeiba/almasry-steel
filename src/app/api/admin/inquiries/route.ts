@@ -15,18 +15,33 @@ export async function GET() {
   return NextResponse.json({ items: rows });
 }
 
+const ALLOWED_STATUSES = new Set(["new", "reviewed", "quoted", "closed"]);
+
 export async function PATCH(req: Request) {
   const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const body = await req.json();
+  let body: { id?: unknown; status?: unknown; adminNotes?: unknown };
+  try {
+    body = (await req.json()) as {
+      id?: unknown;
+      status?: unknown;
+      adminNotes?: unknown;
+    };
+  } catch {
+    return NextResponse.json({ error: "Invalid request payload" }, { status: 400 });
+  }
   const id = Number(body.id);
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
+
+  const rawStatus = String(body.status || "reviewed").trim().toLowerCase();
+  const status = ALLOWED_STATUSES.has(rawStatus) ? rawStatus : "reviewed";
+  const adminNotes = String(body.adminNotes || "").trim().slice(0, 2000);
 
   const [updated] = await db
     .update(inquiries)
     .set({
-      status: String(body.status || "reviewed"),
-      adminNotes: String(body.adminNotes || ""),
+      status,
+      adminNotes,
     })
     .where(eq(inquiries.id, id))
     .returning();

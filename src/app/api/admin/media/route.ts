@@ -5,6 +5,15 @@ import { db, ensureSchema } from "@/db";
 import { media } from "@/db/schema";
 import { desc, eq } from "drizzle-orm";
 
+const ALLOWED_IMAGE_MIMES = new Set([
+  "image/webp",
+  "image/png",
+  "image/jpeg",
+  "image/gif",
+  "image/avif",
+]);
+const MAX_MEDIA_BYTES = 4 * 1024 * 1024; // 4 MB
+
 export async function GET() {
   const session = await getAdminSession();
   if (!session) {
@@ -75,7 +84,30 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Empty image data" }, { status: 400 });
     }
 
+    const normalizedMime = mimeType.toLowerCase().split(";")[0].trim();
+    if (!ALLOWED_IMAGE_MIMES.has(normalizedMime)) {
+      return NextResponse.json(
+        {
+          error:
+            "Unsupported file type. Only WebP, PNG, JPEG, GIF, and AVIF images are allowed.",
+        },
+        { status: 400 }
+      );
+    }
+
     const sizeBytes = Buffer.byteLength(base64Data, "base64");
+    if (sizeBytes > MAX_MEDIA_BYTES) {
+      return NextResponse.json(
+        { error: "Image exceeds maximum 4 MB size limit." },
+        { status: 400 }
+      );
+    }
+
+    filename = filename.replace(/[^\w.\- ]+/g, "_").slice(0, 120) || "image.webp";
+    altText = altText.trim().slice(0, 240);
+    folder = folder.replace(/[^\w\-]+/g, "").slice(0, 40) || "uploads";
+    mimeType = normalizedMime;
+
     const id = `img_${Date.now().toString(36)}_${crypto.randomBytes(4).toString("hex")}`;
 
     await db.insert(media).values({

@@ -480,8 +480,8 @@ export default function SettingsManager() {
           <input
             type="password"
             required
-            minLength={6}
-            placeholder="New Password (min 6 chars)"
+            minLength={8}
+            placeholder="New Password (min 8 chars)"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             className="rounded-md border border-slate-300 px-3 py-2 text-sm"
